@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JEDA — Ropa y Accesorios para Mascotas</title>
+  <meta name="description"
+    content="JEDA: ropa, abrigos, pecheras, arneses y accesorios de diseño para perros y gatos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="Inicio JEDA">
+        <img src="images/logo_pagina.png" alt="Logo JEDA" class="logo-img" />
+      </a>
+
+      <nav class="filters" aria-label="Filtrar por categoría">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="perros">Perros</button>
+        <button type="button" class="filter-btn" data-filter="gatos">Gatos</button>
+        <button type="button" class="filter-btn" data-filter="accesorios">Accesorios</button>
+      </nav>
+
+      <button type="button" id="openCartBtn" class="cart-btn" aria-label="Abrir carrito">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-kicker">Moda y funcionalidad pet</span>
+        <h1>Ropa y accesorios para tu mejor amigo</h1>
+        <p>Abrigos, pecheras, arneses y accesorios diseñados para perros y gatos. Comodidad y estilo diario en JEDA.</p>
+        <a href="#productos" class="cta">Ver colección</a>
+      </div>
+    </section>
+
+    <section id="productos" class="productos container" aria-live="polite">
+      <div class="section-header">
+        <div>
+          <h2>Colección destacada</h2>
+          <p class="section-subtitle">Ropa, pecheras y accesorios con precios en pesos colombianos (COP).</p>
+        </div>
+      </div>
+      <div id="productsGrid" class="grid"></div>
+      <div id="catalogActions" class="catalog-actions"></div>
+    </section>
+
+    <section id="comunidad" class="comunidad container" aria-labelledby="comunidadTitle">
+      <div class="section-header community-header">
+        <div>
+          <h2 id="comunidadTitle">Comunidad JEDA</h2>
+          <p class="section-subtitle">Mascotas de nuestra comunidad luciendo estilo y accesorios — galería de
+            inspiración (no vendemos animales).</p>
+        </div>
+        <div class="community-controls">
+          <div class="community-tabs" role="tablist" aria-label="Especie en galería comunitaria">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true"
+              data-pet-source="dogs">Perros</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false"
+              data-pet-source="cats">Gatos</button>
+          </div>
+          <button type="button" id="refreshPetsBtn" class="secondary-btn"
+            aria-label="Cargar nuevas fotos de la comunidad">
+            ↻ Ver otras
+          </button>
+        </div>
+      </div>
+      <div id="petGalleryStatus" class="api-status" aria-live="polite"></div>
+      <div id="petGalleryGrid" class="pet-gallery-grid" aria-busy="false"></div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="cart-panel">
+      <header class="cart-header">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">✖</button>
+      </header>
+      <div id="cartItems" class="cart-items"></div>
+      <footer class="cart-footer">
+        <div class="totals">
+          <span>Total</span>
+          <strong id="cartTotalCop">$0</strong>
+        </div>
+        <button type="button" id="checkoutBtn" class="checkout-btn">Finalizar compra</button>
+      </footer>
+    </div>
+    <div id="cartBackdrop" class="backdrop" tabindex="-1"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>JEDA</strong>
+        <p>Ropa, pecheras y accesorios diseñados con cariño para perros y gatos.</p>
+      </div>
+      <div>
+        <strong>Contacto</strong>
+        <p>WhatsApp: <a href="https://wa.me/573138627485" target="_blank" rel="noopener">+57 313 8627485</a></p>
+        <p>Correo: hola@jeda.example</p>
+      </div>
+      <div>
+        <strong>Horario</strong>
+        <p>Lun–Vie: 9:00–19:00</p>
+        <p>Sáb: 10:00–14:00</p>
+      </div>
+    </div>
+    <div class="container legal">© <span id="year"></span> JEDA — Ropa y accesorios para mascotas</div>
+  </footer>
+
+  <!-- Lightbox para imágenes -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista de imagen">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Cerrar">✖</button>
+    <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Anterior">‹</button>
+    <img id="lightboxImg" alt="Imagen de producto" />
+    <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="enhancements.js" defer></script>
+</body>
+
+</html>
